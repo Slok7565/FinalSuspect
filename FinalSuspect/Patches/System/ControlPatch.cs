@@ -1,6 +1,7 @@
 using System;
 using FinalSuspect.Modules.Core.Game.UI;
 using FinalSuspect.Modules.Core.Plugin.UI;
+using InnerNet;
 
 namespace FinalSuspect.Patches.System;
 
@@ -115,7 +116,7 @@ internal class ControllerManagerUpdatePatch
 
         //实名投票
         if (GetKeysDown(KeyCode.Return, KeyCode.V, KeyCode.LeftShift) && IsInMeeting && !IsOnlineGame)
-            MeetingHud.Instance.RpcClearVote(AmongUsClient.Instance.ClientId);
+            MeetingHud.Instance.RpcClearVote(PlayerControl.LocalPlayer.PlayerId);
 
         //打开飞艇所有的门
         if (GetKeysDown(KeyCode.Return, KeyCode.D, KeyCode.LeftShift) && IsInGame)

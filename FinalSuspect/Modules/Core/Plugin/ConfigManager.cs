@@ -20,9 +20,8 @@ public static class ConfigManager
     public static ConfigEntry<bool> ShowPlayerInfo { get; private set; }
     public static ConfigEntry<bool> FastLaunchMode { get; private set; }
     public static ConfigEntry<bool> OfflineMode { get; private set; }
-#if Windows
     public static ConfigEntry<bool> UseModCursor { get; private set; }
-#endif
+
     public static ConfigEntry<bool> VersionCheat { get; private set; }
     public static ConfigEntry<bool> GodMode { get; private set; }
     public static ConfigEntry<bool> NoGameEnd { get; private set; }
