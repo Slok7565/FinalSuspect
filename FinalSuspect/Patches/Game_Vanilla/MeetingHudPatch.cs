@@ -8,7 +8,7 @@ namespace FinalSuspect.Patches.Game_Vanilla;
 [HarmonyPatch]
 public static class MeetingHudPatch
 {
-    [HarmonyPatch(typeof(MeetingHud), nameof(MeetingHud.UpdateButtons))]
+    [HarmonyPatch(typeof(MeetingHud), nameof(MeetingHud.PopulateButtons))]
     public class UpdatePatch
     {
         public static void Postfix(MeetingHud __instance)
@@ -23,7 +23,7 @@ public static class MeetingHudPatch
                     var playerVoteArea = __instance.playerStates[i];
                     if (!playerVoteArea) continue;
 
-                    var playerById = GameData.Instance?.GetPlayerById(playerVoteArea.TargetPlayerId);
+                    var playerById = GameData.Instance?.GetPlayerById(playerVoteArea.VotedForId);
                     if (!playerById)
                     {
                         playerVoteArea.SetDisabled();
@@ -33,8 +33,8 @@ public static class MeetingHudPatch
                         var flag = playerById.Disconnected || playerById.IsDead;
                         if (flag == playerVoteArea.AmDead) continue;
                         var isReporter = __instance.reporterId == playerById.PlayerId;
-                        playerVoteArea.SetDead(isReporter, flag,
-                            playerById.Role?.Role == RoleTypes.GuardianAngel);
+                        playerVoteArea.DidReport = isReporter;
+                        playerVoteArea.SetDead(flag);
                         __instance.SetDirtyBit(1U);
                     }
                 }

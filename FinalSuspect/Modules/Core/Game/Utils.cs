@@ -316,11 +316,16 @@ public static class Utils
         }
 
         InDLL:
-        /*path = "FinalSuspect.Resources.Images." + file;
+        path = "FinalSuspect.Resources.Images." + file;
 
         try
         {
             var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream(path);
+            if (stream == null)
+            {
+                Error($"未找到内嵌资源：{path}", "LoadImage");
+                return null;
+            }
             var texture = new Texture2D(1, 1, TextureFormat.ARGB32, false);
             using MemoryStream ms = new();
             stream.CopyTo(ms);
@@ -330,7 +335,7 @@ public static class Utils
         catch
         {
             Error($"读入Texture失败：{path}", "LoadImage");
-        }*/
+        }
         return null;
     }
 

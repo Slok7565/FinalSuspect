@@ -54,7 +54,7 @@ public class MeetingButtonManager
     {
         foreach (var pva in __instance.playerStates)
         {
-            var pc = GetPlayerById(pva.TargetPlayerId);
+            var pc = GetPlayerById(pva.VotedForId);
             if (pc == null) continue;
             if (CanSeeTargetRole(pc, out _)) continue;
             var template = pva.Buttons.transform.Find("CancelButton").gameObject;

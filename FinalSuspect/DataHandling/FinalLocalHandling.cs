@@ -351,7 +351,7 @@ public static class FinalLocalHandling
             {
                 pva.ColorBlindName.transform.localPosition -= new Vector3(1.35f, 0f, 0f);
 
-                var name = CheckAndGetNameWithDetails(pva.TargetPlayerId, out var color, out _, out var toptext, out _);
+                var name = CheckAndGetNameWithDetails(pva.VotedForId, out var color, out _, out var toptext, out _);
 
                 var roleTextMeeting = Object.Instantiate(pva.NameText, pva.NameText.transform, true);
                 roleTextMeeting.text = "";
@@ -383,7 +383,7 @@ public static class FinalLocalHandling
         foreach (var pva in __instance.playerStates)
             try
             {
-                var name = CheckAndGetNameWithDetails(pva.TargetPlayerId, out var color, out _, out var toptext, out _);
+                var name = CheckAndGetNameWithDetails(pva.VotedForId, out var color, out _, out var toptext, out _);
 
                 var roleTextMeetingTransform = pva.NameText.transform.Find("RoleTextMeeting");
                 var roleTextMeeting = roleTextMeetingTransform.GetComponent<TextMeshPro>();

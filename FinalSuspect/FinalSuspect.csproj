@@ -36,12 +36,15 @@
 
     <ItemGroup>
         <EmbeddedResource Include=".\Resources\**"/>
+        <EmbeddedResource Include="..\Assets\Images\*.png">
+            <LogicalName>FinalSuspect.Resources.Images.%(Filename)%(Extension)</LogicalName>
+        </EmbeddedResource>
     </ItemGroup>
 
     <ItemGroup>
         <!-- nuget.bepinex.dev -->
         <PackageReference Include="AmongUs.GameLibs.Android" Version="2026.3.17" Condition="'$(Platform)' == 'Android'" />
-        <PackageReference Include="AmongUs.GameLibs.Steam" Version="2026.6.5" PrivateAssets="all" Condition="'$(Platform)' == 'Windows'"/>
+        <PackageReference Include="AmongUs.GameLibs.Steam" Version="2026.9.29" PrivateAssets="all" Condition="'$(Platform)' == 'Windows'" />
         <PackageReference Include="BepInEx.Unity.IL2CPP" Version="6.0.0-be.785" Private="false" ExcludeAssets="runtime;native" />
         <PackageReference Include="BunLabs.NAudio.Flac" Version="2.0.1"/>
         <!-- nuget.org -->

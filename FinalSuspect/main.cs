@@ -58,14 +58,14 @@ public class Main : BasePlugin
 
     // ==========
     public Harmony Harmony { get; } = new(PluginGuid);
-    public static NormalGameOptionsV10 NormalOptions => GameOptionsManager.Instance.currentNormalGameOptions;
-    public static HideNSeekGameOptionsV10 HideNSeekOptions => GameOptionsManager.Instance.currentHideNSeekGameOptions;
+    public static NormalGameOptionsV12 NormalOptions => GameOptionsManager.Instance.currentNormalGameOptions;
+    public static HideNSeekGameOptionsV12 HideNSeekOptions => GameOptionsManager.Instance.currentHideNSeekGameOptions;
 
     public static IEnumerable<PlayerControl> AllPlayerControls =>
         PlayerControl.AllPlayerControls.ToArray().Where(p => p);
 
     public static IEnumerable<PlayerControl> AllAlivePlayerControls =>
-        PlayerControl.AllPlayerControls.ToArray().Where(p => p && p.IsAlive() && !p.Data.Disconnected);
+        PlayerControl.AllPlayerControls.ToArray().Where(p => p && !p.Data.IsDead && !p.Data.Disconnected);
 
     public override void Load()
     {

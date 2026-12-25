@@ -44,8 +44,8 @@ public partial class FinalGameData
         public static bool IsInitGame => InitGame;
 
         public static bool IsVoting => IsInMeeting &&
-                                       MeetingHud.Instance.state is MeetingHud.VoteStates.Voted
-                                           or MeetingHud.VoteStates.NotVoted;
+                                       MeetingHud.Instance.state is MeetingHud.MeetingStates.Voted
+                                           or MeetingHud.MeetingStates.NotVoted;
 
         public static bool IsCountDown => GameStartManager.InstanceExists &&
                                           GameStartManager.Instance.startState ==

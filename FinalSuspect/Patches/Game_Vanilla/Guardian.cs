@@ -30,13 +30,13 @@ public static class HandleGameDataPatch
     }
 }
 
-[HarmonyPatch(typeof(InnerNetClient._HandleGameDataInner_d__167),
-    nameof(InnerNetClient._HandleGameDataInner_d__167.MoveNext))]
+[HarmonyPatch(typeof(InnerNetClient._HandleGameDataInner_d__168),
+    nameof(InnerNetClient._HandleGameDataInner_d__168.MoveNext))]
 public static class HandleGameDataInnerPatch
 {
     private static readonly Dictionary<int, MsgCounter> playerMsgCounters = new();
 
-    public static bool Prefix(InnerNetClient._HandleGameDataInner_d__167 __instance)
+    public static bool Prefix(InnerNetClient._HandleGameDataInner_d__168 __instance)
     {
         
         if (!IsLobby || IsNotJoined || !FinalGameData.JoinedCompleted ||
