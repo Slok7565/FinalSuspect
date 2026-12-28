@@ -1,7 +1,7 @@
 name: "🐛 Report a Bug"
 title: "[Bug] "
 description: Submit an issue report to help us improve.
-labels: ["bug"]
+labels: ["Bug"]
 body:
   - type: checkboxes
     attributes:
